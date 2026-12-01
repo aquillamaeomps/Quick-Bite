@@ -1,0 +1,496 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f7f7;
+    color: #171717;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* SIDEBAR */
+
+.dashboard-sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    background: #171717;
+    color: #ffffff;
+    padding: 27px 17px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 10px;
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #171717;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.sidebar-brand span {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.sidebar-label {
+    color: #858585;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 13px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #bcbcbc;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sidebar-link i {
+    font-size: 17px;
+}
+
+.sidebar-link:hover {
+    background: #292929;
+    color: #ffffff;
+}
+
+.sidebar-link.active {
+    background: #ffffff;
+    color: #171717;
+    font-weight: 700;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 20px;
+    border-top: 1px solid #353535;
+}
+
+.logout-link:hover {
+    background: #392323;
+    color: #ff8585;
+}
+
+/* MAIN CONTENT */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-topbar {
+    min-height: 85px;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #999999;
+    margin-bottom: 4px;
+}
+
+.dashboard-topbar h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #eeeeee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+}
+
+/* DASHBOARD CONTENT */
+
+.dashboard-content {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 40px;
+}
+
+/* BANNER */
+
+.dashboard-banner {
+    background: #171717;
+    color: #ffffff;
+    border-radius: 17px;
+    padding: 42px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.banner-content {
+    max-width: 520px;
+}
+
+.banner-content small {
+    color: #c5c5c5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.banner-content h1 {
+    font-size: 43px;
+    line-height: 1.15;
+    margin: 14px 0;
+    font-weight: 800;
+}
+
+.banner-content p {
+    color: #c7c7c7;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 440px;
+}
+
+.banner-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    color: #171717;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 19px;
+    margin-top: 22px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.banner-button:hover {
+    background: #e9e9e9;
+}
+
+.banner-icon {
+    font-size: 105px;
+    padding: 15px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-section {
+    margin-top: 42px;
+}
+
+.dashboard-section-heading {
+    margin-bottom: 23px;
+}
+
+.dashboard-section-heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.dashboard-section-heading p {
+    color: #888888;
+    font-size: 13px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 13px;
+    padding: 23px;
+    transition: 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-card-icon {
+    font-size: 27px;
+    color: #333333;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.dashboard-card p {
+    color: #858585;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+.dashboard-card button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #f1f1f1;
+    color: #171717;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.dashboard-card button:hover {
+    background: #171717;
+    color: #ffffff;
+}
+
+/* REMINDER */
+
+.dashboard-reminder {
+    margin-top: 25px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard-reminder h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.dashboard-reminder p {
+    color: #858585;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dashboard-reminder button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #171717;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dashboard-reminder button:hover {
+    background: #444444;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    text-align: center;
+    padding: 30px 10px 10px;
+    color: #888888;
+    font-size: 11px;
+}
+
+.dashboard-footer strong {
+    display: block;
+    color: #171717;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .dashboard-sidebar {
+        width: 215px;
+        min-width: 215px;
+    }
+
+    .dashboard-content {
+        padding: 28px 24px;
+    }
+
+    .dashboard-topbar {
+        padding: 16px 24px;
+    }
+
+    .dashboard-banner {
+        padding: 30px;
+    }
+
+    .banner-content h1 {
+        font-size: 36px;
+    }
+
+    .banner-icon {
+        font-size: 75px;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        position: relative;
+        padding: 16px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 18px;
+    }
+
+    .sidebar-label {
+        display: none;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .sidebar-link {
+        width: auto;
+        flex: 0 0 auto;
+        padding: 10px 12px;
+        font-size: 11px;
+        gap: 7px;
+    }
+
+    .sidebar-link i {
+        font-size: 15px;
+    }
+
+    .sidebar-bottom {
+        flex-direction: row;
+        border-top: none;
+        padding-top: 10px;
+        margin-top: 8px;
+    }
+
+    .dashboard-topbar {
+        min-height: 70px;
+        padding: 13px 18px;
+    }
+
+    .dashboard-content {
+        padding: 22px 16px;
+    }
+
+    .dashboard-banner {
+        padding: 25px 20px;
+    }
+
+    .banner-content h1 {
+        font-size: 32px;
+    }
+
+    .banner-content p {
+        font-size: 12px;
+    }
+
+    .banner-icon {
+        font-size: 50px;
+        padding: 0;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-reminder {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 380px) {
+    .sidebar-link {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+
+    .banner-content h1 {
+        font-size: 29px;
+    }
+}
