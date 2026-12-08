@@ -1,23 +1,37 @@
 
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import '../src/style/sidebar.css';
 
 function Sidebar({ activeSection, onNavigate }) {
     const [isOpen, setIsOpen] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
+
+    useEffect(() => {
+        if (!isOpen) return undefined;
+
+        const closeOnEscape = (event) => {
+            if (event.key === 'Escape') setIsOpen(false);
+        };
+
+        window.addEventListener('keydown', closeOnEscape);
+        return () => window.removeEventListener('keydown', closeOnEscape);
+    }, [isOpen]);
 
     const menuItems = [
-        { name: 'Dashboard', icon: 'bi-grid' },
-        { name: 'Food Menu', icon: 'bi-cup-hot' },
-        { name: 'My Cart', icon: 'bi-cart3' },
-        { name: 'My Orders', icon: 'bi-receipt' },
-        { name: 'Order History', icon: 'bi-clock-history' }
+        { name: 'Dashboard', icon: 'bi-grid', path: '/home' },
+        { name: 'Food Menu', icon: 'bi-cup-hot', path: '/food-menu' },
+        { name: 'My Cart', icon: 'bi-cart3', path: '/cart' },
+        { name: 'My Orders', icon: 'bi-receipt', path: '/order-history' },
+        { name: 'Order History', icon: 'bi-clock-history', path: '/order-history' }
     ];
 
-    const handleNavigation = (name) => {
+    const handleNavigation = (name, path) => {
         if (onNavigate) {
             onNavigate(name);
+        } else if (path) {
+            navigate(path);
         }
 
         setIsOpen(false);
@@ -31,27 +45,31 @@ function Sidebar({ activeSection, onNavigate }) {
     return (
         <>
             <button
+                type="button"
                 className="sidebar-menu-toggle"
-                onClick={() => setIsOpen(!isOpen)}
-                aria-label="Toggle sidebar"
+                onClick={() => setIsOpen((open) => !open)}
+                aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isOpen}
+                aria-controls="customer-sidebar"
             >
                 <i className={`bi ${isOpen ? 'bi-x-lg' : 'bi-list'}`}></i>
             </button>
 
-            <div
+            <button
+                type="button"
                 className={`sidebar-overlay ${isOpen ? 'overlay-open' : ''}`}
                 onClick={() => setIsOpen(false)}
+                aria-label="Close navigation menu"
+                tabIndex={isOpen ? 0 : -1}
             />
 
-            <aside className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
+            <aside
+                id="customer-sidebar"
+                className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}
+            >
                 <div className="sidebar-brand">
-                    <div className="sidebar-logo">
-                        <i className="bi bi-cup-hot-fill"></i>
-                    </div>
-
                     <div>
-                        <h2>Quick-byte</h2>
+                        <h2>Quick-bite</h2>
                         <span>CUSTOMER PORTAL</span>
                     </div>
                 </div>
@@ -59,34 +77,24 @@ function Sidebar({ activeSection, onNavigate }) {
                 <div className="sidebar-menu">
                     <p className="sidebar-label">MENU</p>
 
-                    {menuItems.map((item) => (
-                        <button
-                            key={item.name}
-                            type="button"
-                            className={`sidebar-link ${
-                                activeSection === item.name ? 'active' : ''
-                            }`}
-                            onClick={() => handleNavigation(item.name)}
-                        >
-                            <i className={`bi ${item.icon}`}></i>
-                            <span>{item.name}</span>
-                        </button>
-                    ))}
-                </div>
+                    {menuItems.map((item) => {
+                        const isActive = activeSection
+                            ? activeSection === item.name
+                            : location.pathname === item.path && item.name !== 'My Orders';
 
-                <div className="sidebar-account">
-                    <p className="sidebar-label">ACCOUNT</p>
-
-                    <button
-                        type="button"
-                        className={`sidebar-link ${
-                            activeSection === 'My Profile' ? 'active' : ''
-                        }`}
-                        onClick={() => handleNavigation('My Profile')}
-                    >
-                        <i className="bi bi-person"></i>
-                        <span>My Profile</span>
-                    </button>
+                        return (
+                            <button
+                                key={item.name}
+                                type="button"
+                                className={`sidebar-link ${isActive ? 'active' : ''}`}
+                                onClick={() => handleNavigation(item.name, item.path)}
+                                aria-current={isActive ? 'page' : undefined}
+                            >
+                                <i className={`bi ${item.icon}`}></i>
+                                <span>{item.name}</span>
+                            </button>
+                        );
+                    })}
                 </div>
 
                 <div className="sidebar-bottom">
@@ -100,8 +108,8 @@ function Sidebar({ activeSection, onNavigate }) {
                     </button>
 
                     <div className="sidebar-version">
-                        <span>Quick-byte</span>
-                        <span>Student Version</span>
+                        <span>Quick-bite</span>
+                        <span>Campus canteen</span>
                     </div>
                 </div>
             </aside>

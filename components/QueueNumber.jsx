@@ -1,5 +1,6 @@
 
 import React from 'react';
+import OrderStatus from './OrderStatus';
 
 function QueueNumber({ queueNumber, order, onBack }) {
     const currentOrder = order || {};
@@ -19,19 +20,18 @@ function QueueNumber({ queueNumber, order, onBack }) {
 
             <button className="queue-back-button" onClick={onBack}>
                 <i className="bi bi-arrow-left"></i>
-                Go Back
             </button>
 
             <div className="queue-header">
                 <div>
-                    <span className="queue-eyebrow">QUICK BYTE / ORDER TRACKING</span>
-                    <h1>Order Confirmation</h1>
-                    <p>Your order has been successfully placed.</p>
+                    <span className="queue-eyebrow">QUICK-BITE / ORDER DETAILS</span>
+                    <h1>Your order is in</h1>
+                    <p>Here are your order details and queue number.</p>
                 </div>
 
                 <div className="queue-success-badge">
                     <i className="bi bi-check-circle-fill"></i>
-                    Order Confirmed
+                    Order placed
                 </div>
             </div>
 
@@ -44,7 +44,7 @@ function QueueNumber({ queueNumber, order, onBack }) {
                     <div className="queue-section-heading">
                         <div>
                             <h2>Order Summary</h2>
-                            <p>Here's a breakdown of your order.</p>
+                            <p>Here's what you ordered.</p>
                         </div>
 
                         <i className="bi bi-receipt"></i>
@@ -59,7 +59,7 @@ function QueueNumber({ queueNumber, order, onBack }) {
                                 >
                                     <div className="queue-item-info">
                                         <h4>{item.name || item.title}</h4>
-                                        <p>Quantity: {item.quantity}</p>
+                                        <p>Qty: {item.quantity}</p>
                                     </div>
 
                                     <strong>
@@ -72,13 +72,13 @@ function QueueNumber({ queueNumber, order, onBack }) {
                             ))
                         ) : (
                             <p className="queue-empty">
-                                No order items available.
+                                No items found for this order.
                             </p>
                         )}
                     </div>
 
                     <div className="queue-total">
-                        <span>Total Amount</span>
+                        <span>Total</span>
                         <strong>₱{Number(total).toFixed(2)}</strong>
                     </div>
 
@@ -91,7 +91,7 @@ function QueueNumber({ queueNumber, order, onBack }) {
                             </div>
 
                             <strong>
-                                {currentOrder.paymentMethod || 'Not specified'}
+                                {currentOrder.paymentMethod || 'Not listed'}
                             </strong>
                         </div>
 
@@ -101,9 +101,10 @@ function QueueNumber({ queueNumber, order, onBack }) {
                                 <span>Order Status</span>
                             </div>
 
-                            <strong className="queue-status">
-                                {currentOrder.status || 'Pending'}
-                            </strong>
+                            <OrderStatus
+                                status={currentOrder.status || 'Pending'}
+                                className="queue-status"
+                            />
                         </div>
 
                         <div className="queue-info-row">
@@ -127,7 +128,7 @@ function QueueNumber({ queueNumber, order, onBack }) {
                 <div className="queue-number-panel">
 
                     <div className="queue-panel-top">
-                        <span>YOUR QUEUE NUMBER</span>
+                        <span>YOUR NUMBER</span>
                         <i className="bi bi-ticket-perforated"></i>
                     </div>
 
@@ -142,15 +143,14 @@ function QueueNumber({ queueNumber, order, onBack }) {
                         <div className="queue-gold-divider"></div>
 
                         <p>
-                            Please keep this number and wait
-                            for your order to be called.
+                            Keep an eye out for this number when your order is called.
                         </p>
 
                     </div>
 
                     <div className="queue-panel-bottom">
                         <i className="bi bi-check-circle"></i>
-                        <span>Order Successfully Placed</span>
+                        <span>You're all set</span>
                     </div>
 
                 </div>
@@ -159,7 +159,7 @@ function QueueNumber({ queueNumber, order, onBack }) {
 
             <div className="queue-footer">
                 <i className="bi bi-heart-fill"></i>
-                Thank you for choosing Quick Byte.
+                Thanks for ordering with Quick-bite.
             </div>
 
         </section>

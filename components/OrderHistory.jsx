@@ -1,5 +1,6 @@
 
 import { useNavigate } from 'react-router-dom';
+import OrderStatus from './OrderStatus';
 
 function OrderHistory({ orders }) {
     const navigate = useNavigate();
@@ -12,13 +13,12 @@ function OrderHistory({ orders }) {
                 onClick={() => navigate('/home')}
             >
                 <i className="bi bi-arrow-left"></i>
-                Go Back
             </button>
 
             <div className="section-heading">
                 <div>
                     <h1>Order History</h1>
-                    <p>View your previous orders.</p>
+                    <p>Orders you’ve placed will appear here.</p>
                 </div>
             </div>
 
@@ -26,13 +26,13 @@ function OrderHistory({ orders }) {
                 <div className="empty-state">
                     <i className="bi bi-receipt"></i>
                     <h3>No orders yet</h3>
-                    <p>Your orders will appear here.</p>
+                    <p>You haven’t placed an order yet.</p>
 
                     <button
                         className="primary-button"
                         onClick={() => navigate('/food-menu')}
                     >
-                        Browse Food Menu
+                        Browse the menu
                     </button>
                 </div>
             ) : (
@@ -50,9 +50,7 @@ function OrderHistory({ orders }) {
                                     <p>{order.date}</p>
                                 </div>
 
-                                <span className="order-status">
-                                    {order.status}
-                                </span>
+                                <OrderStatus status={order.status} />
                             </div>
 
                             <div className="history-queue">

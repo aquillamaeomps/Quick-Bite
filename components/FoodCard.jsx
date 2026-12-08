@@ -2,15 +2,10 @@
 function FoodCard({ food, onAddToCart }) {
     return (
         <div className="food-card">
-            <div className="food-image">
-                <img src={food.image} alt={food.name} />
-
+            <div className="food-info">
                 <span className="food-category">
                     {food.category}
                 </span>
-            </div>
-
-            <div className="food-info">
                 <h3>{food.name}</h3>
                 <p>{food.description}</p>
 

@@ -20,7 +20,7 @@ function CheckOut({ cart, onBack, onPlaceOrder }) {
             <div className="section-heading">
                 <div>
                     <h1>Checkout</h1>
-                    <p>Review your order before placing it.</p>
+                    <p>Make sure everything looks right before you place it.</p>
                 </div>
             </div>
 
@@ -43,7 +43,7 @@ function CheckOut({ cart, onBack, onPlaceOrder }) {
                     ))}
 
                     <div className="checkout-total">
-                        <span>Total Amount</span>
+                        <span>Total</span>
                         <strong>₱{total.toFixed(2)}</strong>
                     </div>
                 </div>

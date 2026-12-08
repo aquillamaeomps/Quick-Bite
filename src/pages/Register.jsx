@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import API_URL from "src/api";
 
 function Register() {
     const navigate = useNavigate();
@@ -41,35 +40,29 @@ function Register() {
 
         setLoading(true);
 
-        try {
-            const response = await fetch('http://localhost:3001/api/register', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                credentials: 'include',
-                body: JSON.stringify({
-                    full_name: form.full_name,
-                    username: form.username,
-                    email: form.email,
-                    password: form.password
-                })
-            });
+        const accounts = JSON.parse(localStorage.getItem('quickBiteAccounts') || '[]');
+        const duplicate = accounts.some((account) =>
+            account.username.toLowerCase() === form.username.trim().toLowerCase() ||
+            account.email.toLowerCase() === form.email.trim().toLowerCase()
+        );
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Registration failed.');
-            }
-
-            alert('Account created successfully! You can now log in.');
-            navigate('/login');
-
-        } catch (err) {
-            setError(err.message || 'Unable to connect to server.');
-        } finally {
+        if (duplicate) {
+            setError('Username or email is already registered in this browser.');
             setLoading(false);
+            return;
         }
+
+        accounts.push({
+            fullName: form.full_name.trim(),
+            username: form.username.trim(),
+            email: form.email.trim(),
+            password: form.password,
+            role: 'student'
+        });
+        localStorage.setItem('quickBiteAccounts', JSON.stringify(accounts));
+        alert('Demo account created in this browser. You can now log in.');
+        navigate('/login');
+        setLoading(false);
     };
 
     return (

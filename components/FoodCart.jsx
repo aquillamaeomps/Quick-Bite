@@ -22,13 +22,12 @@ function FoodCart({
                 onClick={() => navigate('/home')}
             >
                 <i className="bi bi-arrow-left"></i>
-                Go Back
             </button>
 
             <div className="section-heading">
                 <div>
                     <h1>My Cart</h1>
-                    <p>Review your selected meals.</p>
+                    <p>Take a look at your order before checkout.</p>
                 </div>
             </div>
 
@@ -36,13 +35,13 @@ function FoodCart({
                 <div className="empty-state">
                     <i className="bi bi-cart3"></i>
                     <h3>Your cart is empty</h3>
-                    <p>Add meals from the food menu to get started.</p>
+                    <p>Pick something from the menu and it’ll show up here.</p>
 
                     <button
                         className="primary-button"
                         onClick={() => navigate('/food-menu')}
                     >
-                        Browse Food Menu
+                        Browse the menu
                     </button>
                 </div>
             ) : (
@@ -109,7 +108,7 @@ function FoodCart({
                     <div className="cart-summary">
 
                         <div className="summary-row">
-                            <span>Total Amount</span>
+                            <span>Total</span>
                             <strong>₱{total.toFixed(2)}</strong>
                         </div>
 

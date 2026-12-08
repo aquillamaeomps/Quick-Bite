@@ -13,7 +13,9 @@ import CheckOut from '../components/CheckOut';
 import FoodCart from '../components/FoodCart';
 import FoodMenu from '../components/FoodMenu';
 import OrderHistory from '../components/OrderHistory';
+import OrderNotification from '../components/OrderNotification';
 import Sidebar from '../components/Sidebar';
+
 
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -36,6 +38,7 @@ function AppRoutes() {
 
     const [cart, setCart] = useState([]);
     const [orders, setOrders] = useState([]);
+    const [notification, setNotification] = useState('');
 
     const foods = [];
 
@@ -89,12 +92,18 @@ function AppRoutes() {
 
         setOrders((currentOrders) => [order, ...currentOrders]);
         setCart([]);
+        setNotification('Order placed. Check Order History for the details.');
 
         navigate('/order-history');
     };
 
     return (
-        <Routes>
+        <>
+            <OrderNotification
+                message={notification}
+                onClose={() => setNotification('')}
+            />
+            <Routes>
             <Route
                 path="/"
                 element={<Navigate to="/login" replace />}
@@ -158,7 +167,8 @@ function AppRoutes() {
                 path="*"
                 element={<Navigate to="/home" replace />}
             />
-        </Routes>
+            </Routes>
+        </>
     );
 }
 

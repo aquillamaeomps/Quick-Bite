@@ -1,7 +1,6 @@
 
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import API_URL from '../api.js';
 
 function Login() {
     const navigate = useNavigate();
@@ -17,34 +16,27 @@ function Login() {
         setError('');
         setLoading(true);
 
-        try {
-            const response = await fetch(`${API_URL}/api/login`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                credentials: 'include',
-                body: JSON.stringify({
-                    identifier,
-                    password
-                })
-            });
+        const accounts = JSON.parse(localStorage.getItem('quickBiteAccounts') || '[]');
+        const account = accounts.find((item) =>
+            item.username.toLowerCase() === identifier.trim().toLowerCase() ||
+            item.email.toLowerCase() === identifier.trim().toLowerCase()
+        );
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Login failed.');
-            }
-
-            localStorage.setItem('user', JSON.stringify(data.user));
-
-            navigate('/home');
-
-        } catch (err) {
-            setError(err.message || 'Unable to connect to server.');
-        } finally {
+        if (!account || account.password !== password) {
+            setError('Invalid username/email or password. Register a demo account first.');
             setLoading(false);
+            return;
         }
+
+        const user = {
+            fullName: account.fullName,
+            username: account.username,
+            email: account.email,
+            role: account.role
+        };
+        localStorage.setItem('user', JSON.stringify(user));
+        navigate('/home');
+        setLoading(false);
     };
 
     return (
@@ -55,13 +47,13 @@ function Login() {
                     <div className="brand-icon">
                         <i className="bi bi-bag-heart-fill"></i>
                     </div>
-                    <h1>Quick-byte</h1>
-                    <p>Fresh meals. Quick orders.</p>
+                    <h1>Quick-bite</h1>
+                    <p>Order from your campus canteen.</p>
                 </div>
 
                 <div className="auth-heading">
                     <h2>Welcome back!</h2>
-                    <p>Sign in to your account.</p>
+                    <p>Log in to place an order.</p>
                 </div>
 
                 <form onSubmit={handleLogin}>
@@ -73,7 +65,7 @@ function Login() {
 
                             <input
                                 type="text"
-                                placeholder="Enter your username or email"
+                                placeholder="Username or email"
                                 value={identifier}
                                 onChange={(e) => setIdentifier(e.target.value)}
                                 required
@@ -89,7 +81,7 @@ function Login() {
 
                             <input
                                 type={showPassword ? 'text' : 'password'}
-                                placeholder="Enter your password"
+                                placeholder="Password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
@@ -127,7 +119,7 @@ function Login() {
                         type="submit"
                         disabled={loading}
                     >
-                        {loading ? 'Signing in...' : 'Sign In'}
+                        {loading ? 'Signing in...' : 'Sign in'}
 
                         {!loading && (
                             <i className="bi bi-arrow-right"></i>
@@ -137,11 +129,11 @@ function Login() {
 
                 <p className="auth-switch">
                     Don't have an account?
-                    <Link to="/register"> Create account</Link>
+                    <Link to="/register"> Create an account</Link>
                 </p>
 
                 <div className="auth-footer">
-                    QUICK-BYTE CUSTOMERS PORTAL
+                    QUICK-BITE CUSTOMER PORTAL
                 </div>
 
             </section>
