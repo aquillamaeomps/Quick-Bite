@@ -22,6 +22,51 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import StudentDashboard from './customerDashboard';
 
+const foods = [
+    {
+        id: 'classic-beef-burger',
+        name: 'Classic Beef Burger',
+        category: 'Burgers',
+        description: 'Juicy beef, cheddar, lettuce, and our house sauce.',
+        price: 189
+    },
+    {
+        id: 'creamy-carbonara',
+        name: 'Creamy Carbonara',
+        category: 'Pasta',
+        description: 'Creamy parmesan sauce with crispy bacon.',
+        price: 220
+    },
+    {
+        id: 'pepperoni-pizza',
+        name: 'Pepperoni Pizza',
+        category: 'Pizza',
+        description: 'Stone-baked crust, mozzarella, and pepperoni.',
+        price: 299
+    },
+    {
+        id: 'crispy-chicken-rice',
+        name: 'Crispy Chicken Rice',
+        category: 'Chicken',
+        description: 'Crunchy chicken, warm rice, and a little gravy.',
+        price: 175
+    },
+    {
+        id: 'golden-fries',
+        name: 'Golden Fries',
+        category: 'Sides',
+        description: 'Hot, crisp, and ready for sharing (or not).',
+        price: 95
+    },
+    {
+        id: 'iced-milk-tea',
+        name: 'Iced Milk Tea',
+        category: 'Drinks',
+        description: 'A chilled, creamy pick-me-up between classes.',
+        price: 110
+    }
+];
+
 function CustomerLayout() {
     return (
         <div className="customer-layout">
@@ -89,8 +134,6 @@ function AppRoutes() {
     useEffect(() => { localStorage.setItem('quickBiteCart', JSON.stringify(cart)); }, [cart]);
     useEffect(() => { localStorage.setItem('quickBiteOrders', JSON.stringify(orders)); }, [orders]);
 
-    const foods = [];
-
     const addToCart = (food) => {
         setCart((currentCart) => {
             const itemExists = currentCart.some(
@@ -156,11 +199,14 @@ function AppRoutes() {
         );
     };
 
+    const deleteOrder = (orderId) => {
+        setOrders((currentOrders) =>
+            currentOrders.filter((order) => order.id !== orderId)
+        );
+    };
+
     const currentOrders = orders.filter(
         (order) => !['Completed', 'Cancelled'].includes(order.status)
-    );
-    const pastOrders = orders.filter(
-        (order) => ['Completed', 'Cancelled'].includes(order.status)
     );
 
     return (
@@ -272,7 +318,7 @@ function AppRoutes() {
                 <Route
                     path="/order-history"
                     element={
-                        <OrderHistory orders={pastOrders} />
+                        <OrderHistory orders={orders} onDeleteOrder={deleteOrder} />
                     }
                 />
             </Route>

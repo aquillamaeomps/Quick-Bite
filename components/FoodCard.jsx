@@ -1,8 +1,9 @@
 
 function FoodCard({ food, onAddToCart }) {
     return (
-        <div className="food-card">
-            <div className="food-info">
+        <article className="food-card">
+            <div className="food-card-art" aria-hidden="true"></div>
+            <div className="food-card-content">
                 <span className="food-category">
                     {food.category}
                 </span>
@@ -16,11 +17,11 @@ function FoodCard({ food, onAddToCart }) {
 
                     <button onClick={() => onAddToCart(food)}>
                         <i className="bi bi-plus"></i>
-                        Add to Cart
+                        Add
                     </button>
                 </div>
             </div>
-        </div>
+        </article>
     );
 }
 

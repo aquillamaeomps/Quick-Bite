@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 import OrderStatus from './OrderStatus';
 
-function OrderHistory({ orders }) {
+function OrderHistory({ orders, onDeleteOrder }) {
     const navigate = useNavigate();
 
     return (
@@ -18,7 +18,7 @@ function OrderHistory({ orders }) {
             <div className="section-heading">
                 <div>
                     <h1>Order History</h1>
-                    <p>Your completed and cancelled orders will appear here.</p>
+                    <p>All your orders, including current orders, will appear here.</p>
                 </div>
             </div>
 
@@ -74,6 +74,15 @@ function OrderHistory({ orders }) {
                                 </strong>
                             </div>
 
+                            <button
+                                type="button"
+                                className="history-delete-button"
+                                onClick={() => onDeleteOrder(order.id)}
+                                aria-label={`Delete order ${order.id}`}
+                            >
+                                <i className="bi bi-trash3" aria-hidden="true"></i>
+                                Delete order
+                            </button>
                         </div>
                     ))}
 

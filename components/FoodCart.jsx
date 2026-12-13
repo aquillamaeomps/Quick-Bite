@@ -51,10 +51,11 @@ function FoodCart({
                         {cart.map((item) => (
                             <div className="cart-item" key={item.id}>
 
-                                <img
-                                    src={item.image}
-                                    alt={item.name}
-                                />
+                                {item.image ? (
+                                    <img src={item.image} alt={item.name} />
+                                ) : (
+                                    <div className="cart-item-image-placeholder" aria-hidden="true"></div>
+                                )}
 
                                 <div className="cart-item-info">
                                     <h3>{item.name}</h3>

@@ -47,7 +47,6 @@ function QueueNumber({ queueNumber, order, onBack }) {
                             <p>Here's what you ordered.</p>
                         </div>
 
-                        <i className="bi bi-receipt"></i>
                     </div>
 
                     <div className="queue-items-list">
@@ -129,7 +128,6 @@ function QueueNumber({ queueNumber, order, onBack }) {
 
                     <div className="queue-panel-top">
                         <span>YOUR NUMBER</span>
-                        <i className="bi bi-ticket-perforated"></i>
                     </div>
 
                     <div className="queue-number-content">
