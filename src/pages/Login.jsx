@@ -7,6 +7,7 @@ function Login() {
 
     const [identifier, setIdentifier] = useState('');
     const [password, setPassword] = useState('');
+    const [role, setRole] = useState('customer');
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -22,8 +23,9 @@ function Login() {
             item.email.toLowerCase() === identifier.trim().toLowerCase()
         );
 
-        if (!account || account.password !== password) {
-            setError('Invalid username/email or password. Register a demo account first.');
+        const accountRole = account?.role === 'student' ? 'customer' : account?.role;
+        if (!account || account.password !== password || accountRole !== role) {
+            setError(`Invalid ${role} username/email or password. Register a demo account first.`);
             setLoading(false);
             return;
         }
@@ -35,7 +37,7 @@ function Login() {
             role: account.role
         };
         localStorage.setItem('user', JSON.stringify(user));
-        navigate('/home');
+        navigate(user.role === 'admin' ? '/admin' : '/home');
         setLoading(false);
     };
 
@@ -44,16 +46,22 @@ function Login() {
             <section className="auth-card">
 
                 <div className="auth-brand">
-                    <div className="brand-icon">
-                        <i className="bi bi-bag-heart-fill"></i>
-                    </div>
                     <h1>Quick-bite</h1>
                     <p>Order from your campus canteen.</p>
                 </div>
 
                 <div className="auth-heading">
                     <h2>Welcome back!</h2>
-                    <p>Log in to place an order.</p>
+                    <p>Choose your portal and sign in.</p>
+                </div>
+
+                <div className="auth-role-switch" aria-label="Choose account type">
+                    <button type="button" className={role === 'customer' ? 'selected' : ''} onClick={() => setRole('customer')} aria-pressed={role === 'customer'}>
+                        <i className="bi bi-person"></i> Customer
+                    </button>
+                    <button type="button" className={role === 'admin' ? 'selected' : ''} onClick={() => setRole('admin')} aria-pressed={role === 'admin'}>
+                        <i className="bi bi-shield-lock"></i> Admin
+                    </button>
                 </div>
 
                 <form onSubmit={handleLogin}>
@@ -133,7 +141,7 @@ function Login() {
                 </p>
 
                 <div className="auth-footer">
-                    QUICK-BITE CUSTOMER PORTAL
+                    QUICK-BITE {role.toUpperCase()} PORTAL
                 </div>
 
             </section>

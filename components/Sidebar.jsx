@@ -23,7 +23,7 @@ function Sidebar({ activeSection, onNavigate }) {
         { name: 'Dashboard', icon: 'bi-grid', path: '/home' },
         { name: 'Food Menu', icon: 'bi-cup-hot', path: '/food-menu' },
         { name: 'My Cart', icon: 'bi-cart3', path: '/cart' },
-        { name: 'My Orders', icon: 'bi-receipt', path: '/order-history' },
+        { name: 'My Orders', icon: 'bi-receipt', path: '/my-orders' },
         { name: 'Order History', icon: 'bi-clock-history', path: '/order-history' }
     ];
 
@@ -80,7 +80,7 @@ function Sidebar({ activeSection, onNavigate }) {
                     {menuItems.map((item) => {
                         const isActive = activeSection
                             ? activeSection === item.name
-                            : location.pathname === item.path && item.name !== 'My Orders';
+                            : location.pathname === item.path;
 
                         return (
                             <button

@@ -9,7 +9,8 @@ function Register() {
         username: '',
         email: '',
         password: '',
-        confirmPassword: ''
+        confirmPassword: '',
+        role: 'student'
     });
 
     const [showPassword, setShowPassword] = useState(false);
@@ -57,7 +58,7 @@ function Register() {
             username: form.username.trim(),
             email: form.email.trim(),
             password: form.password,
-            role: 'student'
+            role: form.role
         });
         localStorage.setItem('quickBiteAccounts', JSON.stringify(accounts));
         alert('Demo account created in this browser. You can now log in.');
@@ -70,10 +71,7 @@ function Register() {
             <section className="auth-card register-card">
 
                 <div className="auth-brand">
-                    <div className="brand-icon">
-                        <i className="bi bi-bag-heart-fill"></i>
-                    </div>
-                    <h1>Quick-byte</h1>
+                    <h1>Quick-bite</h1>
                     <p>Fresh meals. Quick orders.</p>
                 </div>
 
@@ -83,6 +81,13 @@ function Register() {
                 </div>
 
                 <form onSubmit={handleRegister}>
+                    <div className="form-group">
+                        <label>Account Type</label>
+                        <select name="role" value={form.role} onChange={handleChange} className="auth-select">
+                            <option value="student">Customer</option>
+                            <option value="admin">Admin (demo)</option>
+                        </select>
+                    </div>
                     <div className="form-group">
                         <label>Full Name</label>
                         <div className="input-wrapper">

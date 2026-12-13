@@ -1,5 +1,5 @@
 ﻿
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
     BrowserRouter,
     Navigate,
@@ -15,6 +15,7 @@ import FoodMenu from '../components/FoodMenu';
 import OrderHistory from '../components/OrderHistory';
 import OrderNotification from '../components/OrderNotification';
 import Sidebar from '../components/Sidebar';
+import QueueNumber from '../components/QueueNumber';
 
 
 import Login from './pages/Login';
@@ -33,12 +34,60 @@ function CustomerLayout() {
     );
 }
 
+function readSaved(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function AdminDashboard({ orders, onUpdateStatus }) {
+    const user = readSaved('user', null);
+    if (user?.role !== 'admin') return <Navigate to="/login" replace />;
+
+    return (
+        <main className="admin-page">
+            <header className="admin-header">
+                <div><p>QUICK-BITE ADMIN</p><h1>Order Dashboard</h1></div>
+                <button className="admin-logout" onClick={() => { localStorage.removeItem('user'); window.location.assign('/login'); }}>Log out</button>
+            </header>
+            <section className="admin-orders">
+                <h2>Recent orders <span>{orders.length}</span></h2>
+                {orders.length === 0 ? <p className="admin-empty">No orders yet. New customer orders will appear here.</p> : orders.map((order) => (
+                    <article className="admin-order" key={order.id}>
+                        <div><strong>Queue #{order.queueNumber}</strong><small>{order.date}</small></div>
+                        <div>{order.items.map((item) => `${item.name} × ${item.quantity}`).join(', ')}</div>
+                        <strong>₱{Number(order.total).toFixed(2)}</strong>
+                        <select
+                            value={order.status}
+                            onChange={(event) =>
+                                onUpdateStatus(order.id, event.target.value)
+                            }
+                            aria-label={`Update status for queue ${order.queueNumber}`}
+                        >
+                            <option value="Pending">Pending</option>
+                            <option value="Ready">Ready</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </article>
+                ))}
+            </section>
+        </main>
+    );
+}
+
 function AppRoutes() {
     const navigate = useNavigate();
 
-    const [cart, setCart] = useState([]);
-    const [orders, setOrders] = useState([]);
+    const [cart, setCart] = useState(() => readSaved('quickBiteCart', []));
+    const [orders, setOrders] = useState(() => readSaved('quickBiteOrders', []));
     const [notification, setNotification] = useState('');
+
+    useEffect(() => { localStorage.setItem('quickBiteCart', JSON.stringify(cart)); }, [cart]);
+    useEffect(() => { localStorage.setItem('quickBiteOrders', JSON.stringify(orders)); }, [orders]);
 
     const foods = [];
 
@@ -92,10 +141,27 @@ function AppRoutes() {
 
         setOrders((currentOrders) => [order, ...currentOrders]);
         setCart([]);
-        setNotification('Order placed. Check Order History for the details.');
+        setNotification('Order placed. Your current order is available in My Orders.');
 
-        navigate('/order-history');
+        navigate('/my-orders');
     };
+
+    const updateOrderStatus = (orderId, status) => {
+        setOrders((currentOrders) =>
+            currentOrders.map((order) =>
+                order.id === orderId
+                    ? { ...order, status }
+                    : order
+            )
+        );
+    };
+
+    const currentOrders = orders.filter(
+        (order) => !['Completed', 'Cancelled'].includes(order.status)
+    );
+    const pastOrders = orders.filter(
+        (order) => ['Completed', 'Cancelled'].includes(order.status)
+    );
 
     return (
         <>
@@ -111,6 +177,15 @@ function AppRoutes() {
 
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route
+                path="/admin"
+                element={
+                    <AdminDashboard
+                        orders={orders}
+                        onUpdateStatus={updateOrderStatus}
+                    />
+                }
+            />
 
             <Route element={<CustomerLayout />}>
                 <Route
@@ -156,9 +231,48 @@ function AppRoutes() {
                 />
 
                 <Route
+                    path="/my-orders"
+                    element={
+                        currentOrders.length > 0 ? (
+                            <QueueNumber
+                                order={currentOrders[0]}
+                                queueNumber={currentOrders[0].queueNumber}
+                                onBack={() => navigate('/home')}
+                            />
+                        ) : (
+                            <section className="history-page">
+                                <button
+                                    className="back-button"
+                                    onClick={() => navigate('/home')}
+                                >
+                                    <i className="bi bi-arrow-left"></i>
+                                </button>
+                                <div className="section-heading">
+                                    <div>
+                                        <h1>My Orders</h1>
+                                        <p>Your current order will appear here.</p>
+                                    </div>
+                                </div>
+                                <div className="empty-state">
+                                    <i className="bi bi-receipt"></i>
+                                    <h3>No current order</h3>
+                                    <p>You don’t have an active order right now.</p>
+                                    <button
+                                        className="primary-button"
+                                        onClick={() => navigate('/food-menu')}
+                                    >
+                                        Browse the menu
+                                    </button>
+                                </div>
+                            </section>
+                        )
+                    }
+                />
+
+                <Route
                     path="/order-history"
                     element={
-                        <OrderHistory orders={orders} />
+                        <OrderHistory orders={pastOrders} />
                     }
                 />
             </Route>

@@ -116,7 +116,7 @@ function FoodCart({
                             className="primary-button"
                             onClick={onCheckout}
                         >
-                            Proceed to Checkout
+                            Checkout
                             <i className="bi bi-arrow-right"></i>
                         </button>
 

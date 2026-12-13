@@ -18,7 +18,7 @@ function OrderHistory({ orders }) {
             <div className="section-heading">
                 <div>
                     <h1>Order History</h1>
-                    <p>Orders you’ve placed will appear here.</p>
+                    <p>Your completed and cancelled orders will appear here.</p>
                 </div>
             </div>
 
